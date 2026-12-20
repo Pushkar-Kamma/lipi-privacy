@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lipi privacy policy</title>
+<link rel="icon" href="favicon.png">
+<style>
+:root { color-scheme: dark; }
+body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #FBF9E4; background: #0B192C;
+  max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+header { padding-bottom: 1.5rem; border-bottom: 1px solid #2D3846; margin-bottom: 1.5rem; }
+header img { height: 44px; display: block; }
+h1 { font-size: 2.4rem; line-height: 1.15; font-weight: 600; margin: 1rem 0; }
+h2 { font-size: 1.5rem; margin-top: 2.25rem; font-weight: 600; }
+p, li { color: #E6E4D2; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+th, td { border-bottom: 1px solid #2D3846; padding: .55rem .6rem; text-align: left; vertical-align: top; }
+th { color: #FBF9E4; font-weight: 600; }
+td { color: #E6E4D2; }
+code { background: #192637; padding: 0 .3rem; border-radius: 4px; }
+a { color: #FBF9E4; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid #FBF9E4; outline-offset: 3px; border-radius: 2px; }
+footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #2D3846; font-size: .9rem; color: #B8BAB0; }
+footer a { color: #B8BAB0; }
+.lead { font-size: 1.2rem; color: #E6E4D2; }
+.links { list-style: none; padding: 0; display: flex; gap: 1.5rem; flex-wrap: wrap; font-weight: 600; }
+</style>
+</head>
+<body>
+<header><a href="./"><img src="lipi-wordmark.svg" alt="Lipi"></a></header>
+<main>
+<h1>Lipi privacy policy</h1>
+<p>Last updated: 2026-12-20. Applies to Lipi 1.0 for Microsoft Edge.</p>
+<p>Lipi is a free browser extension made by Pushkar Kamma, an individual developer. It shows song lyrics on the Spotify web player (open.spotify.com) in English letters, and finds lyrics elsewhere when Spotify has none. Lipi is an independent project, not affiliated with, endorsed or sponsored by Spotify. Spotify is a trademark of Spotify AB.</p>
+<h2>The short version</h2>
+<ul><li>Lipi has no accounts. It never asks for your name, email or Spotify login, and never reads your Spotify account, playlists, cookies or passwords.</li><li>To find lyrics Spotify doesn't have, Lipi asks lyrics websites and LRCLIB directly from your browser, sending the song's title and artist, and to some the album or film name.</li><li>Lipi's own server gets a few anonymous notes: songs no source had, lyrics you said are wrong, lyrics you picked, spelling fixes you saved, and (if that switch is on) the web addresses where a song's lyrics were found. These are tied to a random ID, never to you.</li><li>No ads, no tracking, no analytics. Nothing is sold.</li><li>You can turn each part off in Settings, and removing Lipi deletes everything it kept in your browser.</li></ul>
+<h2>1. What Lipi reads on Spotify</h2>
+<p>Lipi runs only on open.spotify.com. On that page it reads:</p>
+<ul><li>the song that is playing: its Spotify track ID, title, artists, album, language and length;</li><li>the lyrics Spotify shows, to write them in English letters on your screen.</li></ul>
+<p>It does this inside your browser. It does not read your Spotify account details, playlists, listening history, cookies or login tokens.</p>
+<h2>2. What stays in your browser</h2>
+<p>Lipi keeps these in your browser's extension storage, on your computer:</p>
+<table><thead><tr><th>What</th><th>Why</th></tr></thead><tbody><tr><td>Your settings (view, spelling, text size, timing, switches)</td><td>To remember your choices. If you use Microsoft Edge sync, Edge may copy your settings to your other signed-in devices</td></tr><tr><td>Lyrics found for songs, your picks ("Yes", "Wrong lyrics?"), copies you said are wrong, timings you set per song</td><td>So the next play is instant and your choices stick</td></tr><tr><td>Your own spelling fixes</td><td>To show your spellings</td></tr><tr><td>Song lists of the lyrics sites, and which site had an artist or language</td><td>To find songs faster with fewer requests</td></tr><tr><td>Approved spelling fixes from Lipi's server</td><td>To show better spellings</td></tr><tr><td>A random ID and its sign-in token for Lipi's server (and a second one for shared lyrics addresses, replaced every day)</td><td>To talk to the server without an account</td></tr><tr><td>A note of which songs were already reported, so they are not sent twice</td><td>To avoid repeats</td></tr><tr><td>The download state of the browser's translation languages</td><td>For the meaning line</td></tr></tbody></table>
+<p>None of this leaves your computer except as described below. When you remove Lipi, your browser deletes all of it.</p>
+<h2>3. What your browser fetches from lyrics sources</h2>
+<p>When Spotify has no lyrics for a song, or only unsynced lyrics, or an Indian song only in English letters, and "Lyrics from outside Spotify" is on (it is on by default), Lipi asks:</p>
+<table><thead><tr><th>Who</th><th>What Lipi sends</th><th>How</th></tr></thead><tbody><tr><td>LRCLIB (lrclib.net), a free open lyrics database</td><td>The song's title, artists, album and length</td><td>Directly from your browser</td></tr><tr><td>Lyrics websites and music catalogs (the list is in Lipi's Settings, "Lyrics sites")</td><td>The song's title, and to some sites its artist or its album or film name, to search (Gaana and Bollywood Hungama get the album name, to open the film's song list); then it opens that one song's page</td><td>Directly from your browser, one page at a time, only pages each site allows robots to read</td></tr><tr><td>The same lyrics websites, now and then</td><td>Nothing about you: Lipi downloads their public song lists (sitemaps), after install and about once a week</td><td>Directly from your browser</td></tr></tbody></table>
+<p>These requests carry no cookies. Like any website you visit, these sites and LRCLIB see your internet (IP) address and your browser's normal request details. Their own privacy policies apply to what they log. Wherever Lipi shows lyrics from outside Spotify, it credits them: the source, whether they are synced, and a link to the page it used (for LRCLIB, the song's record).</p>
+<p>To stop all of this, turn off "Lyrics from outside Spotify" in Lipi's Settings, or turn Lipi off with its toolbar button.</p>
+<h2>4. What goes to Lipi's server</h2>
+<p>Lipi's server is a database run by the developer on Supabase (a hosting company, acting only as the host; region: West US (United States)). Lipi signs in to it with a random, anonymous ID the first time it needs it. That ID is not linked to your name, email, Spotify account or Microsoft account.</p>
+<table><thead><tr><th>What</th><th>When</th><th>What is sent</th><th>How long it is kept</th></tr></thead><tbody><tr><td>Songs no source had</td><td>Automatically, when no source had lyrics for a song (at most once a week per song), only while "Lyrics from outside Spotify" is on</td><td>Spotify track ID, title, artists, album, language, length. No ID of yours is stored with it</td><td>Until the developer deletes it (no automatic deletion yet)</td></tr><tr><td>Wrong-lyrics reports</td><td>When you say lyrics are wrong ("No" or "None of these")</td><td>Spotify track ID, title, artists, album, language, where the lyrics came from (site and page address), synced or not, script. No ID of yours is stored with it</td><td>Until the developer deletes it</td></tr><tr><td>Your lyrics choice</td><td>When you pick an LRCLIB copy with "Yes" or "Wrong lyrics?"</td><td>Spotify track ID, the LRCLIB record number, synced or not, script, with your random ID</td><td>Until the developer deletes it</td></tr><tr><td>Spelling fixes</td><td>When you save a spelling fix</td><td>The word, the script, your spelling, with your random ID</td><td>Until the developer deletes it. Approved fixes are shared with all Lipi users</td></tr><tr><td>Shared lyrics addresses (switch "Shared lyrics addresses", on by default)</td><td>Looking up: when a song needs lyrics (for the next song, a little before it plays). Sharing: after Lipi found a song's lyrics on a lyrics site and was sure, after a shared address worked or turned out wrong, or after you said "Yes"</td><td>Looking up: a 3-letter code made from the track ID, which many songs share, so the server can't tell which song. Sharing: Spotify track ID, the lyrics site and the page address, script, synced or not, number of lines, whether every site answered, Lipi's version. Never the lyrics, title, artist or your ID. Uses a separate random ID that is replaced every day</td><td>Addresses unused for 180 days are deleted; addresses reported wrong are deleted 90 days after the last report; daily counts per ID 2 days; the daily IDs after 7 days</td></tr></tbody></table>
+<p>Lipi never sends the lyrics themselves, your listening history as a list, your IP address, or anything from other websites to its server. Supabase's service logs record the IP address of each request for a limited time, as any web server does; Lipi's database does not store it.</p>
+<p>The developer reads these notes to fix wrong lyrics, find new lyrics sites and approve spelling fixes. Nobody else gets them.</p>
+<h2>5. Meanings (the English meaning line)</h2>
+<p>The meaning line is off by default. When you turn it on, Lipi uses the translator built into your browser, which runs on your computer: the lyric lines don't leave your computer for this. The browser downloads its translation languages once, from its maker.</p>
+<p>Lipi has no AI meanings: no lyric line is sent to an AI service.</p>
+<h2>6. What Lipi doesn't do</h2>
+<ul><li>No selling, renting or trading of any data.</li><li>No ads, no analytics, no tracking pixels, no profiles.</li><li>No reading of pages other than open.spotify.com, and of the lyrics pages it fetches for you.</li><li>No access to your Spotify account, payments, passwords, contacts or location.</li></ul>
+<h2>7. Your choices</h2>
+<table><thead><tr><th>To</th><th>Do this</th></tr></thead><tbody><tr><td>Stop everything</td><td>Turn Lipi off with its toolbar button, or remove it (Edge menu, Extensions)</td></tr><tr><td>Stop lyrics lookups outside Spotify (and the missing-songs notes)</td><td>Settings, "Lyrics from outside Spotify": off</td></tr><tr><td>Stop shared lyrics addresses</td><td>Settings, "Shared lyrics addresses": off</td></tr><tr><td>Stop reports, choices and fixes</td><td>Don't use "No", "None of these", "Yes", "Wrong lyrics?" or Save on a spelling fix; each is sent only when you click it</td></tr><tr><td>Delete what Lipi keeps in your browser</td><td>Remove Lipi</td></tr><tr><td>Ask about or delete server data</td><td>Email the address below. Because Lipi doesn't know who you are, we may not be able to find your rows, but we will delete anything we can match (for example a song you reported)</td></tr></tbody></table>
+<h2>8. Children</h2>
+<p>Lipi is not made for children under 13 and doesn't knowingly collect anything from them. Spotify's own age rules apply to using Spotify.</p>
+<h2>9. Security</h2>
+<p>Everything Lipi sends goes over HTTPS. Lipi's server lets the app only call a few checked functions; it can't read other people's notes. Your browser keeps Lipi's local data in its extension storage.</p>
+<h2>10. Changes</h2>
+<p>If Lipi starts handling data in a new way, this page changes first, with a new date at the top, and the store listing says so.</p>
+<h2>11. Contact</h2>
+<p>Questions, deletion requests, or a lyrics site or rights holder who wants Lipi to stop reading a site: <a href="mailto:alloybuilds@gmail.com">alloybuilds@gmail.com</a>.</p>
+</main>
+<footer><a href="./">Lipi</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:alloybuilds@gmail.com">alloybuilds@gmail.com</a><br>Lipi is not affiliated with or endorsed by Spotify.</footer>
+</body>
+</html>
