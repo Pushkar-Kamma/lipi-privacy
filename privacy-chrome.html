@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lipi privacy policy for Google Chrome</title>
+<link rel="icon" href="favicon.png">
+<style>
+:root { color-scheme: dark; }
+body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #FBF9E4; background: #0B192C;
+  max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+header { padding-bottom: 1.5rem; border-bottom: 1px solid #2D3846; margin-bottom: 1.5rem; }
+header img { height: 44px; display: block; }
+h1 { font-size: 2.4rem; line-height: 1.15; font-weight: 600; margin: 1rem 0; }
+h2 { font-size: 1.5rem; margin-top: 2.25rem; font-weight: 600; }
+p, li { color: #E6E4D2; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+th, td { border-bottom: 1px solid #2D3846; padding: .55rem .6rem; text-align: left; vertical-align: top; }
+th { color: #FBF9E4; font-weight: 600; }
+td { color: #E6E4D2; }
+code { background: #192637; padding: 0 .3rem; border-radius: 4px; }
+a { color: #FBF9E4; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid #FBF9E4; outline-offset: 3px; border-radius: 2px; }
+footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #2D3846; font-size: .9rem; color: #B8BAB0; }
+footer a { color: #B8BAB0; }
+.lead { font-size: 1.2rem; color: #E6E4D2; }
+.links { list-style: none; padding: 0; display: flex; gap: 1.5rem; flex-wrap: wrap; font-weight: 600; }
+</style>
+</head>
+<body>
+<header><a href="./"><img src="lipi-wordmark.svg" alt="Lipi"></a></header>
+<main>
+<h1>Lipi privacy policy for Google Chrome</h1>
+<p>Last updated: 2026-12-24. This policy covers the Lipi extension for Google Chrome.</p>
+<p>Lipi is a free extension by Pushkar Kamma. It shows song lyrics on the Spotify web player in letters you can read. Lipi is independent and is not affiliated with or endorsed by Spotify.</p>
+<h2>What happens when you install Lipi</h2>
+<ul><li><strong>Outside lyrics searches are on by default.</strong> Lipi can contact lyrics sites for public song lists immediately after installation. When you use Spotify, it can send details about the current or upcoming song to find lyrics. Requests can start before you change the switches on the welcome page.</li><li><strong>Shared lyrics addresses are off by default.</strong> This separate option exchanges links with other listeners through Lipi's server. Leaving it off does not stop outside searches.</li><li><strong>Meaning is off by default.</strong> Chrome may still download language files to prepare its on-device translator.</li><li>You can turn off <strong>Find lyrics Spotify doesn't have</strong> on the welcome page or in Settings under <strong>Lyrics from outside Spotify</strong>. You can still read Spotify's own lyrics in other scripts.</li><li>Lipi needs no separate user account. It has no ads or analytics and does not sell data.</li></ul>
+<h2>1. What Lipi reads and changes</h2>
+<p>Lipi's page scripts run only on open.spotify.com. They read the lyrics, song details and playback timing needed to display and synchronize the lines. Song details include the Spotify track ID, title, artists, album, language and length of the current song and songs Spotify loads ahead.</p>
+<p>Lipi reads the player's track and lyrics responses and can supplement them in your browser with lyrics it finds elsewhere. It also responds to its lyrics controls and keyboard shortcuts. It does not record audio, log keystrokes, collect a list of the websites you visit or read your Spotify password, cookies, login tokens or playlists.</p>
+<h2>2. What Chrome stores</h2>
+<ul><li><strong>Settings:</strong> Lipi uses Chrome's sync storage for your preferences, including your script, view, spelling, text size and switches. If Chrome sync is enabled, Google may sync these preferences to other devices signed in to your Google account.</li><li><strong>Local extension storage:</strong> Lipi keeps cached lyrics and sources, song lists, language and artist hints, selected or rejected copies, timing adjustments, spelling corrections, translation download status and notes to avoid repeating reports. These are not saved in Chrome sync storage.</li><li><strong>Server sessions:</strong> Chrome stores random IDs and session tokens locally so Lipi can use its server without asking you for a login. The main ID can link requests from the same installation. Shared addresses use a separate ID that changes daily.</li></ul>
+<h2>3. Outside lyrics searches</h2>
+<p>When outside searches are on, Lipi looks for missing, limited or unsynced lyrics, a different copy you request or the original script for a song shown in English letters. Your browser may check several sources for the current or upcoming song.</p>
+<ul><li><strong>LRCLIB</strong> can receive the song title, artists, album and duration, or the identifier of a particular lyrics record.</li><li><strong>Lyrics sites and music catalogs</strong> can receive the title, artist, album or film name through search and song page requests. Settings lists the sites. Lipi credits the source and links to the copy it displays.</li><li><strong>Public song lists</strong> are downloaded without a song or listener ID. Lipi can refresh lists older than a week at startup, on installation or update, during searches or when site access is granted.</li></ul>
+<p>Lipi sends these requests over HTTPS without cookies. Each service sees your internet (IP) address and normal request information. Its own privacy policy applies to its logs.</p>
+<h2>4. Lipi's server</h2>
+<p>Lipi uses Supabase in Oregon, United States. The server receives requests over HTTPS using anonymous sessions, not your Google or Spotify login. Supabase sees your IP address and may retain it in service logs for a limited time. Lipi's database tables do not store IP addresses.</p>
+<ul><li><strong>Missing songs:</strong> With outside searches on, if no source has lyrics, Lipi automatically reports the track ID, title, artists, album, language and length at most once a week per song to help identify gaps in coverage.</li><li><strong>Wrong lyrics:</strong> Choosing "No" or "None of these" reports the track ID, title, artists, album, language, source, page address, sync status and script to help correct matches. Neither the missing-song record nor the wrong-lyrics record contains your user ID.</li><li><strong>Lyrics choices:</strong> Selecting a copy from LRCLIB can send its record number, the track ID, sync status and script with your random ID to improve matches.</li><li><strong>Spelling corrections:</strong> Saving a correction sends the word, script and corrected spelling with your random ID for review. Approved spellings are available to other Lipi users. Lipi can download approved corrections and submit corrections you save even when outside searches are off.</li></ul>
+<p>The developer keeps these records and the main anonymous account until manually deleted. Lipi does not send full lyric lines or a list of your listening history to its server.</p>
+<h3>Optional shared lyrics addresses</h3>
+<p>If you turn on <strong>Shared lyrics addresses</strong>, Lipi can look up and contribute links. Lookups use a three-character code shared by many songs. Contributions can include the track ID, site, page address, match result, script, sync status, line count, whether all sites responded and Lipi version. Other listeners can receive links, not the lyrics themselves.</p>
+<p>Daily cleanup removes shared addresses unused for more than 180 days. It also removes an address with at least two wrong-lyrics reports once more than 90 days have passed since the last report. This does not delete the reports. Daily counts and temporary markers to avoid repeat reports are retained for today and yesterday. Anonymous sharing sessions older than seven days are removed.</p>
+<h2>5. On-device meanings</h2>
+<p>When you enable <strong>Meaning</strong>, Lipi can use Chrome's built-in translator to process lyric lines on your computer or show approximate meanings from its bundled glossary. Lipi does not send lyric lines to a cloud translator. If outside searches are on, it may search for a copy in the original script as described above.</p>
+<p>Lipi asks Chrome to prepare translation models at installation and on updates, even with Meaning off. Chrome may download language files from Google then or when the feature is used. Preparing a model does not send lyrics.</p>
+<h2>6. Limited Use</h2>
+<p>Lipi limits the use and transfer of information received from Google APIs to providing and improving the lyrics features described here, in accordance with the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including its Limited Use requirements. Lipi does not sell or rent user data or use it for advertising, profiling, credit checks or lending.</p>
+<h2>7. Your controls and deletion</h2>
+<ul><li>Turn off <strong>Find lyrics Spotify doesn't have</strong> to stop outside lookups, public song list downloads, missing-song reports and link sharing. Turning searches back on does not restore sharing. Requests already delivered cannot be recalled.</li><li>Turn off <strong>Shared lyrics addresses</strong> to stop exchanging links without stopping outside searches. Turn off <strong>Meaning</strong> to stop translating lines.</li><li>Turn Lipi off in its popup to stop it on Spotify. Remove it in Chrome's Extensions settings to clear its local extension storage. Removal does not erase previously submitted records or browser-managed language models.</li><li>To ask about or delete server records, contact the developer below. Because Lipi uses random IDs, it may not be possible to identify all of your records. Include enough detail to identify a specific report or correction, but never send passwords or session tokens.</li></ul>
+<h2>8. Contact and changes</h2>
+<p>Email <a href="mailto:alloybuilds@gmail.com">alloybuilds@gmail.com</a> for help, privacy requests or questions about a source. <strong>Report a problem</strong> prepares an editable email draft or a report you can copy. It can include the song, its link, status, settings and software versions. Lipi does not send the email. If you send it, the developer receives your email address and the information you include to respond to your request.</p>
+<p>Lipi is not intended for children under 13. Spotify's age requirements also apply. Changes to data handling will be reflected in this policy and the store listing.</p>
+</main>
+<footer><a href="./">Lipi</a> · <a href="privacy-chrome.html">Privacy policy</a> · <a href="mailto:alloybuilds@gmail.com">alloybuilds@gmail.com</a><br>Lipi is not affiliated with or endorsed by Spotify.</footer>
+</body>
+</html>
