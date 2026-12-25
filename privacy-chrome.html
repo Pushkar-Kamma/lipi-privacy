@@ -3,32 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lipi privacy policy for Google Chrome</title>
-<link rel="icon" href="favicon.png">
-<style>
-:root { color-scheme: dark; }
-body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #FBF9E4; background: #0B192C;
-  max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-header { padding-bottom: 1.5rem; border-bottom: 1px solid #2D3846; margin-bottom: 1.5rem; }
-header img { height: 44px; display: block; }
-h1 { font-size: 2.4rem; line-height: 1.15; font-weight: 600; margin: 1rem 0; }
-h2 { font-size: 1.5rem; margin-top: 2.25rem; font-weight: 600; }
-p, li { color: #E6E4D2; }
-table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
-th, td { border-bottom: 1px solid #2D3846; padding: .55rem .6rem; text-align: left; vertical-align: top; }
-th { color: #FBF9E4; font-weight: 600; }
-td { color: #E6E4D2; }
-code { background: #192637; padding: 0 .3rem; border-radius: 4px; }
-a { color: #FBF9E4; text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid #FBF9E4; outline-offset: 3px; border-radius: 2px; }
-footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #2D3846; font-size: .9rem; color: #B8BAB0; }
-footer a { color: #B8BAB0; }
-.lead { font-size: 1.2rem; color: #E6E4D2; }
-.links { list-style: none; padding: 0; display: flex; gap: 1.5rem; flex-wrap: wrap; font-weight: 600; }
+<title>Chrome privacy policy | Lipi Lyrics</title>
+<meta name="description" content="What Lipi Lyrics reads on Spotify in Chrome, how outside lyrics searches work, what stays on your device and how to change your privacy settings.">
+<link rel="canonical" href="https://pushkar-kamma.github.io/lipi-privacy/privacy-chrome.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lipi Lyrics">
+<meta property="og:url" content="https://pushkar-kamma.github.io/lipi-privacy/privacy-chrome.html">
+<meta property="og:title" content="Chrome privacy policy | Lipi Lyrics">
+<meta property="og:description" content="What Lipi Lyrics reads on Spotify in Chrome, how outside lyrics searches work, what stays on your device and how to change your privacy settings.">
+<link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
+<style>@font-face {
+  font-family: "Instrument Serif";
+  src: url("instrument-serif-latin-400.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --navy: #0b192c;
+  --cream: #fbf9e4;
+  --text: #e6e4d2;
+  --muted: #b8bab0;
+  --rule: #2d3846;
+  --fill: #192637;
+  --display: "Instrument Serif", Georgia, serif;
+  --corner: 10px;
+  --gutter: clamp(16px, 5vw, 5rem);
+  --ease: cubic-bezier(.2, 0, 0, 1);
+}
+@supports (corner-shape: squircle) {
+  :root { --corner: 16px; }
+  .policies, .install, .languages, .languages span { corner-shape: squircle; }
+}
+body {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2.5rem) var(--gutter);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-wrap: anywhere;
+  color: var(--cream);
+  background: var(--navy);
+}
+::selection { background: var(--cream); color: var(--navy); }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+header, nav, .brand, summary, .credit { display: flex; align-items: center; }
+header, footer { font-size: .9375rem; }
+header, nav, .credit { flex-wrap: wrap; }
+header { position: relative; gap: .5rem 1rem; border-bottom: 1px solid var(--rule); padding-bottom: 1.25rem; }
+header a, footer a { display: inline-flex; align-items: center; max-width: 100%; min-height: 44px; text-decoration: none; }
+header a:not(.brand):hover, footer a:hover, summary:hover, [aria-current="page"] {
+  text-decoration: underline; text-underline-offset: .25em;
+}
+.brand { gap: .7rem; font: 400 2rem/1 var(--display); }
+nav { gap: 0 clamp(1rem, 3vw, 2rem); }
+header nav { margin-left: auto; justify-content: flex-end; font-weight: 500; }
+summary { gap: .5rem; min-height: 44px; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary svg { flex: none; }
+details[open] summary svg { transform: rotate(180deg); }
+.policies {
+  position: absolute;
+  inset: calc(100% - .5rem) 0 auto auto;
+  z-index: 1;
+  width: max-content;
+  max-width: min(19rem, 100%);
+  padding: .375rem;
+  box-sizing: border-box;
+  border-radius: var(--corner);
+  border: 1px solid #838988;
+  background: #132132;
+}
+.policies a { display: flex; padding-inline: .875rem; border-radius: .5rem; }
+.policies a:hover, .policies a:focus-visible { background: var(--fill); }
+.policies a:focus-visible { outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  summary svg { transition: transform .18s var(--ease); }
+}
+
+main { max-width: 46rem; margin: clamp(2rem, 5vw, 4rem) auto; container-type: inline-size; }
+h1, h2 { font: 400 clamp(2.5rem, 5vw, 3.5rem)/1.1 var(--display); letter-spacing: -.015em; text-wrap: balance; margin: 0; }
+h2 { font-size: 2rem; line-height: 1.15; margin-top: 2.25rem; }
+main p, li, td { color: var(--text); text-wrap: pretty; }
+main ul, main ol { padding-left: 1.25rem; }
+li + li { margin-top: .5rem; }
+figure { margin: 2rem 0; }
+figure a, figure img { display: block; }
+figure img { width: 100%; height: auto; }
+figcaption { margin-top: .5rem; font-size: .9rem; color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { border-bottom: 1px solid var(--rule); padding: .65rem .5rem; text-align: left; vertical-align: top; }
+th:first-child, td:first-child { width: 38%; padding-left: 0; }
+code { background: var(--fill); padding: 0 .3rem; border-radius: 4px; }
+@container (max-width: 28rem) {
+  thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  tr, td { display: block; }
+  td { padding: 0 0 1rem; }
+  td:first-child { width: auto; padding: 1rem 0 .25rem; border: 0; font-weight: 600; color: var(--cream); }
+}
+
+footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 1.5rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.5rem;
+  color: var(--muted);
+}
+.credit { gap: 0 .65rem; }
+.credit a { font: 400 1.625rem/1 var(--display); }
+footer nav, .credit a { color: var(--cream); }
+footer nav, footer > a { justify-self: end; }
+footer p { margin: 0; font-size: .875rem; }
+
+@media (max-width: 47.99rem) {
+  footer { grid-template-columns: 1fr; padding-top: 1rem; font-size: .875rem; }
+  footer nav, footer > a { justify-self: start; }
+  footer p { grid-row: 4; margin-top: .5rem; }
+}
+@media (max-width: 36rem) {
+  header { padding-bottom: .875rem; font-size: .875rem; gap: .25rem .5rem; }
+  .brand { gap: .4rem; font-size: 1.625rem; }
+  .brand img { height: 34px; width: auto; }
+  header nav { gap: 0 .625rem; }
+  header nav > a { min-width: 44px; justify-content: center; }
+  header nav > a span { display: none; }
+  summary { gap: .25rem; }
+  footer nav { column-gap: .875rem; }
+}
+@media (max-width: 24rem) {
+  .brand { font-size: 1.45rem; }
+  .brand img { height: 30px; }
+}
 </style>
 </head>
 <body>
-<header><a href="./"><img src="lipi-wordmark.svg" alt="Lipi"></a></header>
+<header>
+  <a class="brand" rel="home" href="index.html"><img src="lipi-mark.svg" width="28" height="44" alt="">Lipi Lyrics</a>
+  <nav aria-label="Main">
+    <a href="spotify-lyrics-guide.html">Help<span>&nbsp;and feedback</span></a>
+    <details>
+      <summary>Privacy policy<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="policies"><a href="privacy-chrome.html" aria-current="page">Chrome privacy policy</a>
+<a href="privacy.html">Edge privacy policy</a></div>
+    </details>
+  </nav>
+</header>
 <main>
 <h1>Lipi privacy policy for Google Chrome</h1>
 <p>Last updated: 2026-12-24. This policy covers the Lipi extension for Google Chrome.</p>
@@ -62,6 +183,26 @@ footer a { color: #B8BAB0; }
 <p>Email <a href="mailto:alloybuilds@gmail.com">alloybuilds@gmail.com</a> for help, privacy requests or questions about a source. <strong>Report a problem</strong> prepares an editable email draft or a report you can copy. It can include the song, its link, status, settings and software versions. Lipi does not send the email. If you send it, the developer receives your email address and the information you include to respond to your request.</p>
 <p>Lipi is not intended for children under 13. Spotify's age requirements also apply. Changes to data handling will be reflected in this policy and the store listing.</p>
 </main>
-<footer><a href="./">Lipi</a> · <a href="privacy-chrome.html">Privacy policy</a> · <a href="mailto:alloybuilds@gmail.com">alloybuilds@gmail.com</a><br>Lipi is not affiliated with or endorsed by Spotify.</footer>
+<footer>
+  <div class="credit"><a rel="home" href="index.html">Lipi Lyrics</a> by Alloy Builds</div>
+  <nav aria-label="Privacy policies"><a href="privacy-chrome.html" aria-current="page">Chrome privacy policy</a>
+<a href="privacy.html">Edge privacy policy</a></nav>
+  <p>Lipi is not affiliated with or endorsed by Spotify.</p>
+  <a href="mailto:alloybuilds@gmail.com">alloybuilds@gmail.com</a>
+</footer>
+<script>
+const menu = document.querySelector('header details');
+function closeOutside(event) {
+  if (!menu.contains(event.target)) menu.open = false;
+}
+document.addEventListener('click', closeOutside);
+document.addEventListener('focusin', closeOutside);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
+</script>
 </body>
 </html>
