@@ -147,6 +147,96 @@ footer p { margin: 0; font-size: .875rem; }
   .brand { font-size: 1.45rem; }
   .brand img { height: 30px; }
 }
+.guide-lead { font-size: 1.125rem; line-height: 1.55; }
+.guide-lead, .practice, .exercise { margin-block: 1.25rem; }
+.guide-lead strong, .gloss strong, .line > span:not(:first-child) { color: var(--cream); }
+main :target { scroll-margin-block-start: 1.25rem; }
+kbd { padding: .1em .4em; background: var(--fill); border-radius: .3em; font: 600 .95em system-ui, sans-serif; }
+
+.lesson-links { display: grid; gap: 0; }
+.lesson-links a {
+  display: grid;
+  grid-template-columns: 8rem 1fr auto;
+  gap: 0 1rem;
+  align-items: center;
+  min-height: 44px;
+  padding-block: .4rem;
+  text-decoration: none;
+}
+.lesson-links strong { text-decoration: underline; text-decoration-color: var(--muted); }
+.lesson-links a + a { border-top: 1px solid var(--rule); }
+.lesson-links span, .lesson-links svg { color: var(--muted); }
+.lesson-links svg { transform: rotate(-90deg); }
+.lesson-links a:hover :is(span, svg), .lesson-links a:focus-visible span { color: var(--cream); }
+@container (max-width: 35rem) {
+  .lesson-links a { grid-template-columns: 1fr auto; padding-block: .9rem; }
+  .lesson-links svg { grid-area: 1 / 2 / 3; }
+}
+
+.practice {
+  min-width: 0;
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 0;
+  border: 0;
+  border-block: 1px solid var(--rule);
+}
+.practice-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+.practice-head > span { display: inline-flex; align-items: center; gap: .6rem; font-weight: 600; }
+.practice .bars { fill: currentColor; }
+.line {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: baseline;
+  gap: 0 1.25rem;
+  font-size: 1.375rem;
+  font-weight: 550;
+  line-height: 1.5;
+  margin: 1.25rem 0;
+}
+.line > span:first-child { font-size: 1.15em; }
+.gloss { margin: 1.5rem 0 0; color: var(--muted); }
+.jump { margin: .5rem 0 0; }
+.jump a { display: inline-flex; align-items: center; min-height: 44px; }
+.exercise { border-block: 1px solid var(--rule); }
+.exercise summary { padding-block: .65rem; justify-content: space-between; font-weight: 600; }
+.exercise svg { flex: none; }
+.exercise p { margin-top: 0; }
+
+/* Without :has(), show all the readings instead of a switch that does nothing. */
+.languages { display: none; justify-content: center; flex-wrap: wrap; max-width: calc(100% - 8px);
+  padding: 4px; background: var(--fill); border-radius: var(--corner); }
+.languages label { position: relative; cursor: pointer; }
+.languages input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.languages span { display: grid; place-items: center; min-height: 44px; padding: 0 clamp(.8rem, 2vw, 1.5rem);
+  border-radius: calc(var(--corner) - 4px); font-weight: 600; }
+.languages :checked + span { background: var(--cream); color: var(--navy); }
+.languages :focus-visible + span { outline: 2px solid var(--cream); outline-offset: 2px; }
+.languages label:hover span { text-decoration: underline; text-underline-offset: .2em; }
+@supports selector(:has(*)) {
+  .languages { display: inline-flex; }
+  .practice:has([value="casual"]:checked) .precise,
+  .practice:has([value="precise"]:checked) .casual,
+  .practice:has([value="spotify"]:checked) .line span:last-child,
+  .practice:has([value="letters"]:checked) .line span:first-child { display: none; }
+}
+@supports not selector(:has(*)) {
+  .line { grid-template-columns: 1fr; }
+  .casual::before { content: "Casual: "; }
+  .precise::before { content: "Precise: "; }
+}
+@container (max-width: 38rem) {
+  .line { grid-template-columns: 1fr; font-size: 1.25rem; }
+  .practice-head { flex-direction: column; align-items: flex-start; }
+  .practice .languages span { padding-inline: .65rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .languages span { transition: color .15s, background-color .15s; }
+  .lesson-links svg { transition: transform .18s var(--ease); }
+  .lesson-links a:hover svg { transform: translateX(3px) rotate(-90deg); }
+}
+@media (forced-colors: active) {
+  .languages :checked + span { border: 2px solid ButtonText; }
+}
 main { max-width: none; margin: 0; }
 h1 { max-width: 15ch; font-size: clamp(2.75rem, 10vw, 4rem); line-height: 1.04; }
 h2, p { margin: 0; }
@@ -165,22 +255,11 @@ h2, p { margin: 0; }
 }
 
 .demo { min-width: 0; padding: 0; margin: 0; border: none; text-align: center; }
-.languages { display: none; justify-content: center; flex-wrap: wrap; max-width: calc(100% - 8px);
-  padding: 4px; background: var(--fill); border-radius: var(--corner); }
-/* Older browsers can read all three examples without a switcher. */
 @supports selector(:has(*)) {
-  .languages { display: inline-flex; }
   .demo:has([value="te"]:checked) dl:not([lang="te"]),
   .demo:has([value="ta"]:checked) dl:not([lang="ta"]),
   .demo:has([value="hi"]:checked) dl:not([lang="hi"]) { display: none; }
 }
-.languages label { position: relative; cursor: pointer; }
-.languages input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.languages span { display: grid; place-items: center; min-height: 44px; padding: 0 clamp(.8rem, 2vw, 1.5rem);
-  border-radius: calc(var(--corner) - 4px); font-weight: 600; }
-.languages :checked + span { background: var(--cream); color: var(--navy); }
-.languages :focus-visible + span { outline: 2px solid var(--cream); outline-offset: 2px; }
-.languages label:hover span { text-decoration: underline; text-underline-offset: .2em; }
 .demo dl { margin: 0; font-size: clamp(1.35rem, 6.6vw, 2.25rem); }
 .demo dt { margin-top: 1.75rem; line-height: 1.5; font-weight: 600; }
 .demo dd { position: relative; width: fit-content; max-width: calc(100% - 3em); margin: 0 auto;
@@ -191,7 +270,7 @@ h2, p { margin: 0; }
 
 /* Pass the highlight to the next line once per sample, without moving the lyrics. */
 @media (prefers-reduced-motion: no-preference) {
-  .install, .languages span { transition: color .15s, background-color .15s; }
+  .install { transition: color .15s, background-color .15s; }
   .install svg { transition: transform .2s var(--ease); }
   .install:hover svg { transform: translate(2px, -2px); }
   .demo dt, .demo dd { animation: line 3.6s ease-in-out both; }
@@ -225,7 +304,7 @@ section p { max-width: 67ch; }
   section { grid-template-columns: 32% 1fr; gap: 3%; padding-block: 2rem; }
 }
 @media (forced-colors: active) {
-  .languages :checked + span, .install { border: 2px solid ButtonText; }
+  .install { border: 2px solid ButtonText; }
 }
 </style>
 </head>
@@ -252,11 +331,7 @@ section p { max-width: 67ch; }
     </a>
   </div>
   <fieldset class="demo" aria-label="Sample lyrics by language">
-    <div class="languages">
-      <label><input type="radio" name="sample" value="te" checked><span>Telugu</span></label>
-      <label><input type="radio" name="sample" value="ta"><span>Tamil</span></label>
-      <label><input type="radio" name="sample" value="hi"><span>Hindi</span></label>
-    </div>
+    <div class="languages"><label><input type="radio" name="sample" value="te" checked><span>Telugu</span></label><label><input type="radio" name="sample" value="ta"><span>Tamil</span></label><label><input type="radio" name="sample" value="hi"><span>Hindi</span></label></div>
     <div aria-live="polite" aria-atomic="true">
       <dl lang="te">
         <dt>కాగితపు పడవలో</dt><dd lang="te-Latn"><svg class="bars" aria-hidden="true" viewBox="0 0 283 329" width="14" height="16"><rect y="83" width="64" height="162" rx="32"/><rect x="109" width="65" height="329" rx="32"/><rect x="218" y="82" width="65" height="164" rx="32"/></svg>Kaagithapu padavalo</dd>
@@ -276,6 +351,12 @@ section p { max-width: 67ch; }
 <section>
   <h2>Sing along on Spotify</h2>
   <p>Play a song in the Spotify web player on your computer and click the lyrics microphone. Choose <strong>Both</strong> to see each line with its pronunciation, or <strong>English letters</strong> for the pronunciation alone. The words stay in the language you hear. <a href="spotify-lyrics-guide.html">Read the Lipi Lyrics setup guide</a>.</p>
+</section>
+<section>
+  <h2 id="lessons">Practice by language</h2>
+  <nav class="lesson-links" aria-labelledby="lessons"><a href="telugu-lyrics-in-english-letters.html"><strong>Telugu lyrics</strong><span>Hold the long vowels in maa oori gaali</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a href="tamil-lyrics-in-english-letters.html"><strong>Tamil lyrics</strong><span>Tell malai from mazhai</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a href="hindi-lyrics-in-english-letters.html"><strong>Hindi lyrics</strong><span>Find the silent a in kamre</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
 </section>
 <section>
   <h2>Choose your script</h2>

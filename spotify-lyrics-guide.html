@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to see romanized lyrics on Spotify | Lipi Lyrics</title>
-<meta name="description" content="Set up Lipi Lyrics, switch between English letters and the original script, read Hindi lyrics in Telugu and troubleshoot missing or unsynced lines.">
+<meta name="description" content="See romanized lyrics on Spotify in desktop Chrome. Preview the three lyric views, choose a script, adjust a song&#x27;s timing and troubleshoot missing lyrics.">
 <link rel="canonical" href="https://pushkar-kamma.github.io/lipi-privacy/spotify-lyrics-guide.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lipi Lyrics">
 <meta property="og:url" content="https://pushkar-kamma.github.io/lipi-privacy/spotify-lyrics-guide.html">
 <meta property="og:title" content="How to see romanized lyrics on Spotify | Lipi Lyrics">
-<meta property="og:description" content="Set up Lipi Lyrics, switch between English letters and the original script, read Hindi lyrics in Telugu and troubleshoot missing or unsynced lines.">
+<meta property="og:description" content="See romanized lyrics on Spotify in desktop Chrome. Preview the three lyric views, choose a script, adjust a song&#x27;s timing and troubleshoot missing lyrics.">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:image" content="https://pushkar-kamma.github.io/lipi-privacy/lipi-lyrics.png">
 <meta property="og:image:type" content="image/png">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pushkar-kamma.github.io/lipi-privacy/lipi-lyrics.png">
 <meta name="twitter:image:alt" content="Lipi Lyrics in Both view, with English pronunciation below each Telugu sample line">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://pushkar-kamma.github.io/lipi-privacy/spotify-lyrics-guide.html", "name": "How to see romanized lyrics on Spotify | Lipi Lyrics", "description": "Set up Lipi Lyrics, switch between English letters and the original script, read Hindi lyrics in Telugu and troubleshoot missing or unsynced lines.", "inLanguage": "en", "primaryImageOfPage": "https://pushkar-kamma.github.io/lipi-privacy/lipi-lyrics.png", "about": {"@type": "Thing", "name": "Lipi Lyrics", "sameAs": "https://chromewebstore.google.com/detail/joccfjinngiillbldgkhgpobmdhdhkgp"}, "publisher": {"@type": "Organization", "name": "Alloy Builds"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://pushkar-kamma.github.io/lipi-privacy/spotify-lyrics-guide.html", "name": "How to see romanized lyrics on Spotify | Lipi Lyrics", "description": "See romanized lyrics on Spotify in desktop Chrome. Preview the three lyric views, choose a script, adjust a song's timing and troubleshoot missing lyrics.", "inLanguage": "en", "primaryImageOfPage": "https://pushkar-kamma.github.io/lipi-privacy/lipi-lyrics.png", "about": {"@type": "Thing", "name": "Lipi Lyrics", "sameAs": "https://chromewebstore.google.com/detail/joccfjinngiillbldgkhgpobmdhdhkgp"}, "publisher": {"@type": "Organization", "name": "Alloy Builds"}}</script>
 <link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
 <style>@font-face {
   font-family: "Instrument Serif";
@@ -146,6 +146,96 @@ footer p { margin: 0; font-size: .875rem; }
   .brand { font-size: 1.45rem; }
   .brand img { height: 30px; }
 }
+.guide-lead { font-size: 1.125rem; line-height: 1.55; }
+.guide-lead, .practice, .exercise { margin-block: 1.25rem; }
+.guide-lead strong, .gloss strong, .line > span:not(:first-child) { color: var(--cream); }
+main :target { scroll-margin-block-start: 1.25rem; }
+kbd { padding: .1em .4em; background: var(--fill); border-radius: .3em; font: 600 .95em system-ui, sans-serif; }
+
+.lesson-links { display: grid; gap: 0; }
+.lesson-links a {
+  display: grid;
+  grid-template-columns: 8rem 1fr auto;
+  gap: 0 1rem;
+  align-items: center;
+  min-height: 44px;
+  padding-block: .4rem;
+  text-decoration: none;
+}
+.lesson-links strong { text-decoration: underline; text-decoration-color: var(--muted); }
+.lesson-links a + a { border-top: 1px solid var(--rule); }
+.lesson-links span, .lesson-links svg { color: var(--muted); }
+.lesson-links svg { transform: rotate(-90deg); }
+.lesson-links a:hover :is(span, svg), .lesson-links a:focus-visible span { color: var(--cream); }
+@container (max-width: 35rem) {
+  .lesson-links a { grid-template-columns: 1fr auto; padding-block: .9rem; }
+  .lesson-links svg { grid-area: 1 / 2 / 3; }
+}
+
+.practice {
+  min-width: 0;
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 0;
+  border: 0;
+  border-block: 1px solid var(--rule);
+}
+.practice-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+.practice-head > span { display: inline-flex; align-items: center; gap: .6rem; font-weight: 600; }
+.practice .bars { fill: currentColor; }
+.line {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: baseline;
+  gap: 0 1.25rem;
+  font-size: 1.375rem;
+  font-weight: 550;
+  line-height: 1.5;
+  margin: 1.25rem 0;
+}
+.line > span:first-child { font-size: 1.15em; }
+.gloss { margin: 1.5rem 0 0; color: var(--muted); }
+.jump { margin: .5rem 0 0; }
+.jump a { display: inline-flex; align-items: center; min-height: 44px; }
+.exercise { border-block: 1px solid var(--rule); }
+.exercise summary { padding-block: .65rem; justify-content: space-between; font-weight: 600; }
+.exercise svg { flex: none; }
+.exercise p { margin-top: 0; }
+
+/* Without :has(), show all the readings instead of a switch that does nothing. */
+.languages { display: none; justify-content: center; flex-wrap: wrap; max-width: calc(100% - 8px);
+  padding: 4px; background: var(--fill); border-radius: var(--corner); }
+.languages label { position: relative; cursor: pointer; }
+.languages input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.languages span { display: grid; place-items: center; min-height: 44px; padding: 0 clamp(.8rem, 2vw, 1.5rem);
+  border-radius: calc(var(--corner) - 4px); font-weight: 600; }
+.languages :checked + span { background: var(--cream); color: var(--navy); }
+.languages :focus-visible + span { outline: 2px solid var(--cream); outline-offset: 2px; }
+.languages label:hover span { text-decoration: underline; text-underline-offset: .2em; }
+@supports selector(:has(*)) {
+  .languages { display: inline-flex; }
+  .practice:has([value="casual"]:checked) .precise,
+  .practice:has([value="precise"]:checked) .casual,
+  .practice:has([value="spotify"]:checked) .line span:last-child,
+  .practice:has([value="letters"]:checked) .line span:first-child { display: none; }
+}
+@supports not selector(:has(*)) {
+  .line { grid-template-columns: 1fr; }
+  .casual::before { content: "Casual: "; }
+  .precise::before { content: "Precise: "; }
+}
+@container (max-width: 38rem) {
+  .line { grid-template-columns: 1fr; font-size: 1.25rem; }
+  .practice-head { flex-direction: column; align-items: flex-start; }
+  .practice .languages span { padding-inline: .65rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .languages span { transition: color .15s, background-color .15s; }
+  .lesson-links svg { transition: transform .18s var(--ease); }
+  .lesson-links a:hover svg { transform: translateX(3px) rotate(-90deg); }
+}
+@media (forced-colors: active) {
+  .languages :checked + span { border: 2px solid ButtonText; }
+}
 </style>
 </head>
 <body>
@@ -162,25 +252,61 @@ footer p { margin: 0; font-size: .875rem; }
 </header>
 <main>
 <h1>How to see romanized lyrics on Spotify</h1>
-<p>When you know how a song goes but can't read the script, try romanization. It spells the sounds in English letters. For example, the Tamil word <span lang="ta">காற்றோடு</span> becomes <strong lang="ta-Latn">Kaatrodu</strong>. You sing the Tamil words, not an English translation.</p>
-<h2>Show the pronunciation under each line</h2>
+<p class="guide-lead">Romanization writes the sounds of a song in English letters. Take the Tamil word
+<span lang="ta">காற்றோடு</span>. You sing <strong lang="ta-Latn">Kaatrodu</strong>.
+“With the wind” is the translation, but it won't tell you what to sing.</p>
+<h2>Show English letters under the original lyrics</h2>
 <ol>
-  <li>On your computer, <a href="https://chromewebstore.google.com/detail/joccfjinngiillbldgkhgpobmdhdhkgp">install the Lipi Lyrics Chrome extension</a>. If you already have Spotify open, reload that tab.</li>
-  <li>Sign in to the <a href="https://open.spotify.com/">Spotify web player</a>, play a song and click the lyrics microphone in the player bar.</li>
-  <li>Choose <strong>Both</strong> to see the original and the pronunciation together. Choose <strong>English letters</strong> to read only the pronunciation.</li>
+  <li>On your computer, <a href="https://chromewebstore.google.com/detail/joccfjinngiillbldgkhgpobmdhdhkgp">install Lipi Lyrics in Chrome</a>. It works in the web player, not the Spotify desktop or mobile apps.</li>
+  <li>Sign in to <a href="https://open.spotify.com/">open.spotify.com</a>. If the tab was open during installation, reload it. Play a song and click the lyrics microphone in the player bar.</li>
+  <li>Choose <strong>Both</strong> above the lyrics. If the second line is in a different script, open Lipi from Chrome's toolbar and set <strong>Letters in</strong> to <strong>English</strong>.</li>
 </ol>
+<fieldset class="practice" aria-label="Preview Lipi's three lyric views">
+  <div class="practice-head">
+    <span><svg class="bars" aria-hidden="true" viewBox="0 0 283 329" width="14" height="16"><rect y="83" width="64" height="162" rx="32"/><rect x="109" width="65" height="329" rx="32"/><rect x="218" y="82" width="65" height="164" rx="32"/></svg>Try each view</span>
+    <div class="languages"><label><input type="radio" name="sample" value="spotify"><span>Spotify</span></label><label><input type="radio" name="sample" value="letters"><span>English letters</span></label><label><input type="radio" name="sample" value="both" checked><span>Both</span></label></div>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <p class="line"><span lang="te">కాగితపు పడవలో</span><span lang="te-Latn">Kaagithapu padavalo</span></p>
+    <p class="line"><span lang="te">ఓ పాటను పంపాను</span><span lang="te-Latn">O paatanu pampaanu</span></p>
+  </div>
+  <p class="gloss">Try the three views on these original Telugu lines. This preview doesn't change your Spotify settings.</p>
+</fieldset>
+<h2>Practice a chorus in three passes</h2>
+<p>On Spotify's lyrics page, click outside any text field first. Press <kbd>B</kbd> for <strong>Both</strong>
+and pick one word that signals the start of the chorus. Next time, press <kbd>E</kbd> for
+<strong>English letters</strong> and sing from the pronunciation alone. On the last pass, press <kbd>S</kbd>
+to return to Spotify's text and see how much you remember.</p>
+<p>If the spelling is hard to follow, try <strong>Casual</strong> in Lipi's popup.
+<strong>Precise</strong> adds marks that distinguish sounds, such as <strong>ā</strong> for a long vowel.
+Use <kbd>+</kbd> and <kbd>-</kbd> to change the text size. For an optional English meaning, press
+<kbd>N</kbd> in the English letters view where supported.</p>
+<section>
+  <h2 id="lessons">Practice by language</h2>
+  <nav class="lesson-links" aria-labelledby="lessons"><a href="telugu-lyrics-in-english-letters.html"><strong>Telugu lyrics</strong><span>Hold the long vowels in maa oori gaali</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a href="tamil-lyrics-in-english-letters.html"><strong>Tamil lyrics</strong><span>Tell malai from mazhai</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a href="hindi-lyrics-in-english-letters.html"><strong>Hindi lyrics</strong><span>Find the silent a in kamre</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+</section>
 <figure>
-  <a href="lipi-lyrics.png"><img src="lipi-lyrics.png" alt="Lipi Lyrics in Both view, with English pronunciation below each Telugu sample line" width="1280" height="800" decoding="async"></a>
+  <a href="lipi-lyrics.png"><img src="lipi-lyrics.png" alt="Lipi Lyrics in Both view, with English pronunciation below each Telugu sample line" width="1280" height="800" loading="lazy" decoding="async"></a>
   <figcaption>Telugu lyrics in English letters, shown in Both view. Open the sample to see it full size.</figcaption>
 </figure>
-<h2>Read Hindi lyrics in Telugu script</h2>
+<h2 id="scripts">Read Hindi lyrics in Telugu script</h2>
 <p>Open Lipi's toolbar popup and set <strong>Letters in</strong> to <strong>Telugu</strong>. The middle option above the lyrics now says <strong lang="te">తెలుగు</strong>. Choose <strong>Both</strong> to compare the scripts.</p>
 <p>For example, <span lang="hi">मेरा दिल गाता है यहीं</span> appears as <span lang="hi-Telu">మేరా దిల్ గాతా హై యహీం</span>. The pronunciation is still Hindi. To go back to English letters, choose <strong>English</strong> under <strong>Letters in</strong>.</p>
-<h2>Why is Both grayed out?</h2>
-<p>If the two versions would be identical, Lipi offers just one view. For example, if the lyrics are already in English letters, try a song with Tamil or Telugu text, or choose another script in the popup.</p>
-<h2>What if lyrics are missing or out of sync?</h2>
-<p>Open <strong>Settings</strong> and check <strong>Find lyrics Spotify doesn't have</strong>. This is on by default. It can send song details to outside lyrics sources. You can turn it off and still use Lipi with Spotify's own lyrics. <a href="privacy-chrome.html">See what Lipi sends</a>.</p>
-<p>If a synced line appears too early or too late, adjust the timing beside the lyrics. Lipi remembers that adjustment for the song. If only unsynced lyrics are available, scroll through them manually.</p>
+<h2 id="troubleshooting">Missing lyrics or a line out of time?</h2>
+<p><strong>No lyrics for this track.</strong> <a href="https://support.spotify.com/us/article/lyrics/">Spotify's lyrics availability</a>
+varies by song, market and device. In Lipi's Settings, <strong>Find lyrics Spotify doesn't have</strong> is on
+by default. It can send song details to outside lyrics sources. Turn it off to stick with Spotify's own
+lyrics. <a href="privacy-chrome.html">See what Lipi sends</a>.</p>
+<p><strong>Both is grayed out.</strong> If the two versions would be identical, Lipi offers just one view.
+This can happen when a song is already in English letters. Try a track written in its original script.</p>
+<p><strong>Every line is early or late.</strong> Use the timing control beside the lyrics,
+not the text size buttons. If the singer starts before the line lights up, press the minus button to show
+it 0.2 seconds earlier. If the line lights up first, press plus. Lipi remembers the adjustment for that song.</p>
+<p><strong>The timing drifts or the words are different.</strong> A fixed adjustment can't turn a studio
+recording into a live version. If Lipi offers <strong>Wrong lyrics?</strong>, use it to look for a better
+match. A copy without timestamps can still be read by scrolling.</p>
 <h2>Still need help?</h2>
 <p>Use <strong>Report a problem</strong> in the popup to prepare an editable email, or <a href="mailto:alloybuilds@gmail.com">contact Alloy Builds</a>. Include the song title and what went wrong, but never your login details.</p>
 </main>
